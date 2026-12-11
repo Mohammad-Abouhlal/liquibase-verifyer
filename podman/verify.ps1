@@ -12,7 +12,7 @@ Set-Location $PSScriptRoot
 $Name = "lbv-oracle"
 $Net = "lbv-net"
 $OracleImage = if ($env:ORACLE_IMAGE) { $env:ORACLE_IMAGE } else { "docker.io/gvenzl/oracle-xe:21-slim-faststart" }
-$LbImage = if ($env:LIQUIBASE_IMAGE) { $env:LIQUIBASE_IMAGE } else { "docker.io/liquibase/liquibase:4.31.1" }
+$LbImage = if ($env:LIQUIBASE_IMAGE) { $env:LIQUIBASE_IMAGE } else { "docker.io/liquibase/liquibase:5.0.3" }
 $Root = ((Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path) -replace '\\', '/'
 $Here = $PSScriptRoot -replace '\\', '/'
 $M2 = Join-Path $HOME ".m2\repository"

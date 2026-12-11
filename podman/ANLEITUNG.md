@@ -107,7 +107,7 @@ podman run --rm --network lbv-net \
   -v "$RES:/changelog:ro,z" \
   -v "$WORK/extra:/extra:ro,z" \
   -v "$WORK/lib/ojdbc11.jar:/liquibase/lib/ojdbc11.jar:ro,z" \
-  docker.io/liquibase/liquibase:4.31.1 \
+  docker.io/liquibase/liquibase:5.0.3 \
   --search-path=/changelog,/extra \
   --changelog-file="$CHG" \
   --url=jdbc:oracle:thin:@//lbv-oracle:1521/XEPDB1 \

@@ -17,7 +17,7 @@ services:
       start_period: 30s
 
   liquibase:
-    image: ${LIQUIBASE_IMAGE:-liquibase/liquibase:4.31.1}
+    image: ${LIQUIBASE_IMAGE:-liquibase/liquibase:5.0.3}
     profiles: ["tools"]
     depends_on:
       oracle:

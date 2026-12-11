@@ -30,6 +30,6 @@ Der erste Lauf lädt das Oracle-Image (~1 GB) und braucht 1–3 Minuten.
 - Lauf 2 beweist, dass nichts doppelt ausgeführt wird (Liquibase-Checksummen/`DATABASECHANGELOG`).
 - Kontext standardmäßig `demo`; anderer Kontext: `.\verify.ps1 -Contexts prod` bzw. `LIQUIBASE_CONTEXTS=prod ./verify.sh`.
 - Direkt in die Test-DB schauen: `docker exec -it liquibase-verifyer-oracle sqlplus LBTEST/LbTest2026@//localhost:1521/XEPDB1`
-- Liquibase-Version anpassen: Umgebungsvariable `LIQUIBASE_IMAGE` (Standard `liquibase/liquibase:4.31.1`).
+- Liquibase-Version anpassen: Umgebungsvariable `LIQUIBASE_IMAGE` (Standard `liquibase/liquibase:5.0.3`).
 - Zugangsdaten gelten nur für diese lokale Wegwerf-DB; `work/` ist in `.gitignore`.
 
