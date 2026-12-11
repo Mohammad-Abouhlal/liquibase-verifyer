@@ -1,0 +1,29 @@
+# Wegwerf-Oracle + Liquibase zum Pruefen der Migrationsdateien (nicht fuer Produktion!)
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    container_name: liquibase-verifyer-oracle
+    ports:
+      - "1522:1521"          # 1522, damit lokales Oracle (1521) nicht kollidiert
+    environment:
+      ORACLE_PASSWORD: verify
+      APP_USER: LBTEST
+      APP_USER_PASSWORD: LbTest2026
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  liquibase:
+    image: ${LIQUIBASE_IMAGE:-liquibase/liquibase:4.31.1}
+    profiles: ["tools"]
+    depends_on:
+      oracle:
+        condition: service_healthy
+    volumes:
+      - ../src/main/resources:/changelog:ro               # db/changelog/*.yaml|sql
+      - ./work/extra:/extra:ro                            # org/springframework/batch/core/schema-oracle.sql
+      - ./work/lib/ojdbc11.jar:/liquibase/lib/ojdbc11.jar:ro
+
