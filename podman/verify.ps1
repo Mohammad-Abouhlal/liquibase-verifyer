@@ -45,8 +45,13 @@ function Initialize-Work {
     if (-not (Test-Path work\lib\ojdbc11.jar)) {
         $jar = Get-ChildItem "$M2\com\oracle\database\jdbc\ojdbc11" -Recurse -Filter "ojdbc11-*.jar" -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime | Select-Object -Last 1
-        if (-not $jar) { throw "ojdbc11.jar nicht in ~/.m2 gefunden. Zuerst im Projektroot: .\mvnw.cmd -q compile" }
-        Copy-Item $jar.FullName work\lib\ojdbc11.jar
+        if ($jar) {
+            Copy-Item $jar.FullName work\lib\ojdbc11.jar
+        } else {
+            Write-Host "ojdbc11.jar nicht in ~/.m2 - lade von Maven Central ..."
+            Invoke-WebRequest -UseBasicParsing -OutFile work\lib\ojdbc11.jar `
+                -Uri "https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.5.0.24.07/ojdbc11-23.5.0.24.07.jar"
+        }
     }
     $schema = "work\extra\org\springframework\batch\core\schema-oracle.sql"
     if (-not (Test-Path $schema)) {

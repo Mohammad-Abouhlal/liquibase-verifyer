@@ -28,8 +28,13 @@ prepare() {
   mkdir -p work/lib work/extra
   if [ ! -f work/lib/ojdbc11.jar ]; then
     jar=$(find "$M2/com/oracle/database/jdbc/ojdbc11" -name 'ojdbc11-*.jar' 2>/dev/null | sort -V | tail -1 || true)
-    [ -n "$jar" ] || { echo "ojdbc11.jar nicht in ~/.m2 gefunden. Zuerst im Projektroot: ./mvnw -q compile"; exit 1; }
-    cp "$jar" work/lib/ojdbc11.jar
+    if [ -n "$jar" ]; then
+      cp "$jar" work/lib/ojdbc11.jar
+    else
+      echo "ojdbc11.jar nicht in ~/.m2 - lade von Maven Central ..."
+      curl -fsSL -o work/lib/ojdbc11.jar \
+        "https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.5.0.24.07/ojdbc11-23.5.0.24.07.jar"
+    fi
   fi
   if [ ! -f work/extra/org/springframework/batch/core/schema-oracle.sql ]; then
     jar=$(find "$M2/org/springframework/batch/spring-batch-core" -name 'spring-batch-core-*.jar' 2>/dev/null | sort -V | tail -1 || true)
